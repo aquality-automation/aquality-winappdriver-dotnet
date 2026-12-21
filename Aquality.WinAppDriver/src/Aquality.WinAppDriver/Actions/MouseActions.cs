@@ -30,7 +30,7 @@ namespace Aquality.WinAppDriver.Actions
             }
         }
 
-        public MouseActions(ILocalizedLogger localizedLogger, Func<WindowsDriver> windowsDriverSupplier)
+        public MouseActions(ILocalizedLogger localizedLogger, Func<WincoreDriver> windowsDriverSupplier)
             : base(localizedLogger, windowsDriverSupplier)
         {
         }

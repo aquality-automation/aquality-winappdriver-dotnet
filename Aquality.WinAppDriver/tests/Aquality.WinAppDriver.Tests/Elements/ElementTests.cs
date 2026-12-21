@@ -27,14 +27,14 @@ namespace Aquality.WinAppDriver.Tests.Elements
         [Test]
         public void Should_ThrowException_InSendKeys_WhenNullIsSend()
         {
-            Assert.That((Action)(() => rightArgumentTextBox.SendKeys(null)), Throws.TypeOf<ArgumentNullException>());
+            Assert.That(() => rightArgumentTextBox.SendKeys(null), Throws.TypeOf<ArgumentNullException>());
         }
 
         [Test]
-        public void Should_GetNullValue_InSendKeys_WhenEmptyStringIsEntered()
+        public void Should_GetEmptyValue_InSendKeys_WhenEmptyStringIsEntered()
         {
             rightArgumentTextBox.SendKeys(string.Empty);
-            Assert.That(rightArgumentTextBox.Value, Is.Null);
+            Assert.That(rightArgumentTextBox.Value, Is.Empty);
         }
 
         [Test]
@@ -52,7 +52,7 @@ namespace Aquality.WinAppDriver.Tests.Elements
         [Test]
         public void Should_GetCorrectText_FromEmptyField()
         {
-            Assert.That(new CalculatorForm().ResultsLabel.Text, Is.EqualTo(string.Empty));
+            Assert.That(new CalculatorForm().ResultsBox.Value, Is.EqualTo(string.Empty));
         }
 
         [Test]

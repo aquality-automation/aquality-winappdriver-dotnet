@@ -15,15 +15,20 @@ We use interfaces where is possible, so you can implement your own version of ta
 
 > Breaking news!
 
-> Starting from v3.0.0 onwards, this package has dropped the support of Appium 1, and is only compatible to Appium 2.
-> You will need to install appium 2 before using this package: `npm install -g appium@next`. 
-> This require specific version of node.js to be preinstalled on your machine, details [here](http://appium.io/docs/en/contributing-to-appium/appium-from-source/#nodejs).
-> It's good idea to remove all previous appium versions and artifacts prior to installation to avoid conflicts.
-> Use the `appium driver install --source=npm appium-windows-driver` command to add it to your Appium 2 dist.
-> More details could be found at https://github.com/appium/appium-windows-driver
->
-> Important: Current version is compatible to [WinAppDriver v1.2.1](https://github.com/microsoft/WinAppDriver/releases/tag/v1.2.1). 
-> If you are using WinAppDriver v1.3-rc you will need to uninstall it and install v1.2.1, as there are compatibility issues.
+> Starting from v6.0.0 onward, this package migrated to use WinCore driver and therefore has dropped support for old Appium versions. In general, we recommend using Appium 4 from now on.
+> Appium 4 has some breaking changes, described [here](https://appium.io/docs/en/v4/guides/migrating-3-to-4/) and on sibling pages, depending on your previous version.
+> As for setup: 
+> - It is a good idea to remove previous Appium versions and artifacts before installation to avoid conflicts.
+> - Node.js must also be installed. Node.js 24.x is recommended.
+> - Install Appium 4 or later before using this package: `npm install -g appium@latest`.
+> - Install the Appium Wincore driver with `appium driver install --source=npm appium-wincore-driver`.
+> 
+>More details can be found at https://github.com/AppiumTestDistribution/appium-wincore-driver and https://appium.github.io/appium-wincore-driver/latest/guides/migration-from-appium-windows-driver/.
+
+> - IElement.GetAttribute(string) continues to be available, but its implementation now reads the corresponding element property via GetAttribute first, and if it returns null it falls back to read property through Appium's GetProperty API. 
+> This is required to preserve expected values for elements in windows sessions with the updated Appium client. Please review custom element implementations and tests that depend on the distinction between element's attributes and properties.
+> - Please also consider using IElement.GetProperty(string) for reading element properties directly. For example, ITextBox.Value now reads the Value property instead of the Value.Value attribute.
+
 
 ### Quick start
 
@@ -34,10 +39,10 @@ We use interfaces where is possible, so you can implement your own version of ta
  - Select `Copy to Output Directory`: `Copy always` option at settings.json file properties.
  - Open settings.json and find `applicationPath` option under the `driverSettings` section. Replace the value with the path to your app.
 
-3. Ensure that [WinAppDriver](https://github.com/microsoft/WinAppDriver) is set up at your machine where the code would be executed.
+3. Ensure that Appium and the [Wincore driver](https://github.com/AppiumTestDistribution/appium-wincore-driver) are set up on the machine where the code will execute.
 
-4. Start Appium service before your code execution. There are several options to do this:
- - Start appium with cmd/PS command "appium", e.g.: `start cmd.exe @cmd /k "appium"`
+4. Start the Appium service before code execution. There are several options to do this:
+ - Start appium with cmd/PS command "appium", e.g.: `start cmd.exe @cmd /k "appium"` or simply `appium` in your terminal.
  - Start Appium automatically via AppiumLocalService - this option is integrated in our package, just set `"isRemote"` to `false` at your settings.json. You can read more [here](https://github.com/appium/appium-dotnet-driver/wiki/How-to-start-an-AppiumDriver-locally).
  
 5. (optional) Launch an application directly by calling `AqualityServices.Application.Launch();`. 

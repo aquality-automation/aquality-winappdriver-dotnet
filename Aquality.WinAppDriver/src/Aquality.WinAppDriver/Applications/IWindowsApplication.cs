@@ -11,14 +11,14 @@ namespace Aquality.WinAppDriver.Applications
     public interface IWindowsApplication : IApplication
     {
         /// <summary>
-        /// Provides instance of Windows Driver for current application.
+        /// Provides instance of Wincore Driver for current application.
         /// </summary>
-        new WindowsDriver Driver { get; }
+        new WincoreDriver Driver { get; }
 
         /// <summary>
-        /// Provides instance of Windows Driver for desktop session.
+        /// Provides instance of Wincore Driver for desktop session.
         /// </summary>
-        WindowsDriver RootSession { get; }
+        WincoreDriver RootSession { get; }
 
         /// <summary>
         /// Provides methods representing basic keyboard actions.

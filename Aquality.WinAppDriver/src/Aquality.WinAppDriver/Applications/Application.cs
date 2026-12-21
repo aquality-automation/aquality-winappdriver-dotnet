@@ -7,7 +7,7 @@ using Aquality.Selenium.Core.Configurations;
 using Aquality.Selenium.Core.Localization;
 using Aquality.WinAppDriver.Actions;
 using OpenQA.Selenium;
-using WindowsDriver = OpenQA.Selenium.Appium.Windows.WindowsDriver;
+using WincoreDriver = OpenQA.Selenium.Appium.Windows.WincoreDriver;
 
 namespace Aquality.WinAppDriver.Applications
 {
@@ -17,17 +17,17 @@ namespace Aquality.WinAppDriver.Applications
     public class Application : IWindowsApplication
     {
         private TimeSpan implicitWait;
-        private WindowsDriver applicationSession;
-        private WindowsDriver rootSession;
-        private readonly Func<WindowsDriver> createApplicationSession;
-        private readonly Func<WindowsDriver> createDesktopSession;
+        private WincoreDriver applicationSession;
+        private WincoreDriver rootSession;
+        private readonly Func<WincoreDriver> createApplicationSession;
+        private readonly Func<WincoreDriver> createDesktopSession;
 
         /// <summary>
         /// Instantiate application.
         /// </summary>
         /// <param name="createApplicationSession">Function to create an instance of WinAppDriver for current application</param>
         /// <param name="createRootSession">Function to create an instance of WinAppDriver for desktop session</param>
-        public Application(Func<WindowsDriver> createApplicationSession, Func<WindowsDriver> createRootSession)
+        public Application(Func<WincoreDriver> createApplicationSession, Func<WincoreDriver> createRootSession)
         {
             this.createApplicationSession = createApplicationSession;
             this.createDesktopSession = createRootSession;
@@ -42,7 +42,7 @@ namespace Aquality.WinAppDriver.Applications
 
         WebDriver IApplication.Driver => Driver;
 
-        public virtual WindowsDriver Driver
+        public virtual WincoreDriver Driver
         {
             get
             {
@@ -60,7 +60,7 @@ namespace Aquality.WinAppDriver.Applications
 
         public virtual IMouseActions MouseActions { get; }
 
-        public virtual WindowsDriver RootSession
+        public virtual WincoreDriver RootSession
         {
             get
             {
@@ -75,7 +75,7 @@ namespace Aquality.WinAppDriver.Applications
 
         public virtual bool IsStarted => IsSessionStarted(applicationSession) || IsSessionStarted(rootSession);
 
-        private static bool IsSessionStarted(WindowsDriver session) => session?.SessionId != null;
+        private static bool IsSessionStarted(WincoreDriver session) => session?.SessionId != null;
 
         /// <summary>
         /// Sets WinAppDriver ImplicitWait timeout. 

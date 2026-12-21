@@ -148,7 +148,7 @@ namespace Aquality.WinAppDriver.Applications
         /// </summary>
         /// <param name="getWindowHandleFunction">Function to get top window handle via RootSession of Application, see <see cref="Forms.Window.NativeWindowHandle"/>.
         /// window handle could be also achieved from process.MainWindowHandle;</param>
-        public static void SetWindowHandleApplicationFactory(Func<WindowsDriver, string> getWindowHandleFunction)
+        public static void SetWindowHandleApplicationFactory(Func<WincoreDriver, string> getWindowHandleFunction)
         {
             var appProfile = Get<IApplicationProfile>();
             var serviceUri = appProfile.IsRemote ? appProfile.RemoteConnectionUrl : AppiumLocalServiceContainer.Value.ServiceUrl;

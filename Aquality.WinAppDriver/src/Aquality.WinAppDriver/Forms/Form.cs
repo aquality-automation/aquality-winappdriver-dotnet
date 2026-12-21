@@ -30,8 +30,8 @@ namespace Aquality.WinAppDriver.Forms
         /// <param name="parentForm">Parent form. If set to null, search context of <see cref="AqualityServices.Application"/> is used.</param>
         /// <param name="customSessionSupplier">Custom WinAppDriver session supplier.</param>
         /// <param name="elementState">Element presence state.</param>
-        protected Form(By locator, string name, IForm parentForm = null, Func<WindowsDriver> customSessionSupplier = null, ElementState elementState = ElementState.Displayed)
-            : base(locator, name, ResolveSearchContextSupplier(parentForm), customSessionSupplier ?? parentForm?.WindowsDriverSupplier, elementState)
+        protected Form(By locator, string name, IForm parentForm = null, Func<WincoreDriver> customSessionSupplier = null, ElementState elementState = ElementState.Displayed)
+            : base(locator, name, ResolveSearchContextSupplier(parentForm), customSessionSupplier ?? parentForm?.WincoreDriverSupplier, elementState)
         {
             var relativeFinderFromForm = new WindowsElementFinder(LocalizedLogger, ConditionalWait, () => GetElement());
             RelativeElementFactory = new ElementFactory(ConditionalWait, relativeFinderFromForm, LocalizationManager);

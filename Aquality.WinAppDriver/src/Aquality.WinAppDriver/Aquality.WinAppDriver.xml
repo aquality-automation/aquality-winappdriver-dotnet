@@ -311,7 +311,7 @@
             Abstract class for any actions against the whole application.
             </summary>
         </member>
-        <member name="M:Aquality.WinAppDriver.Actions.ApplicationActions.#ctor(Aquality.Selenium.Core.Localization.ILocalizedLogger,System.Func{OpenQA.Selenium.Appium.Windows.WindowsDriver})">
+        <member name="M:Aquality.WinAppDriver.Actions.ApplicationActions.#ctor(Aquality.Selenium.Core.Localization.ILocalizedLogger,System.Func{OpenQA.Selenium.Appium.Windows.WincoreDriver})">
             <summary>
             Instantiates Application actions.
             </summary>
@@ -607,7 +607,7 @@
             Provides functionality to work with Windows application via WinAppDriver.  
             </summary>
         </member>
-        <member name="M:Aquality.WinAppDriver.Applications.Application.#ctor(System.Func{OpenQA.Selenium.Appium.Windows.WindowsDriver},System.Func{OpenQA.Selenium.Appium.Windows.WindowsDriver})">
+        <member name="M:Aquality.WinAppDriver.Applications.Application.#ctor(System.Func{OpenQA.Selenium.Appium.Windows.WincoreDriver},System.Func{OpenQA.Selenium.Appium.Windows.WincoreDriver})">
             <summary>
             Instantiate application.
             </summary>
@@ -708,7 +708,7 @@
             RemoteApplicationFactory if value set in configuration and LocalApplicationFactory otherwise.
             </summary>
         </member>
-        <member name="M:Aquality.WinAppDriver.Applications.AqualityServices.SetWindowHandleApplicationFactory(System.Func{OpenQA.Selenium.Appium.Windows.WindowsDriver,System.String})">
+        <member name="M:Aquality.WinAppDriver.Applications.AqualityServices.SetWindowHandleApplicationFactory(System.Func{OpenQA.Selenium.Appium.Windows.WincoreDriver,System.String})">
             <summary>
             Sets window handle factory, which attaches to already running application by it's window handle
             </summary>
@@ -722,12 +722,12 @@
         </member>
         <member name="P:Aquality.WinAppDriver.Applications.IWindowsApplication.Driver">
             <summary>
-            Provides instance of Windows Driver for current application.
+            Provides instance of Wincore Driver for current application.
             </summary>
         </member>
         <member name="P:Aquality.WinAppDriver.Applications.IWindowsApplication.RootSession">
             <summary>
-            Provides instance of Windows Driver for desktop session.
+            Provides instance of Wincore Driver for desktop session.
             </summary>
         </member>
         <member name="P:Aquality.WinAppDriver.Applications.IWindowsApplication.KeyboardActions">
@@ -984,7 +984,7 @@
             Implements Keyboard actions for a specific element.
             </summary>
         </member>
-        <member name="M:Aquality.WinAppDriver.Elements.Actions.KeyboardActions.#ctor(Aquality.WinAppDriver.Elements.Interfaces.IElement,System.String,System.Func{OpenQA.Selenium.Appium.Windows.WindowsDriver},Aquality.Selenium.Core.Localization.ILocalizedLogger,Aquality.Selenium.Core.Utilities.IElementActionRetrier)">
+        <member name="M:Aquality.WinAppDriver.Elements.Actions.KeyboardActions.#ctor(Aquality.WinAppDriver.Elements.Interfaces.IElement,System.String,System.Func{OpenQA.Selenium.Appium.Windows.WincoreDriver},Aquality.Selenium.Core.Localization.ILocalizedLogger,Aquality.Selenium.Core.Utilities.IElementActionRetrier)">
             <summary>
             Instantiates Keyboard actions for a specific element.
             </summary>
@@ -1002,7 +1002,7 @@
             This might be addressed in future when fixed in appium-windows-driver 
             </summary>
         </member>
-        <member name="M:Aquality.WinAppDriver.Elements.Actions.MouseActions.#ctor(Aquality.WinAppDriver.Elements.Interfaces.IElement,System.String,System.Func{OpenQA.Selenium.Appium.Windows.WindowsDriver},Aquality.Selenium.Core.Localization.ILocalizedLogger,Aquality.Selenium.Core.Utilities.IElementActionRetrier)">
+        <member name="M:Aquality.WinAppDriver.Elements.Actions.MouseActions.#ctor(Aquality.WinAppDriver.Elements.Interfaces.IElement,System.String,System.Func{OpenQA.Selenium.Appium.Windows.WincoreDriver},Aquality.Selenium.Core.Localization.ILocalizedLogger,Aquality.Selenium.Core.Utilities.IElementActionRetrier)">
             <summary>
             Instantiates Mouse actions for a specific element.
             </summary>
@@ -1064,7 +1064,7 @@
             Describes behavior of any application element.
             </summary>
         </member>
-        <member name="P:Aquality.WinAppDriver.Elements.Interfaces.IElement.WindowsDriverSupplier">
+        <member name="P:Aquality.WinAppDriver.Elements.Interfaces.IElement.WincoreDriverSupplier">
             <summary>
             Provides access to WinAppDriver session used for the search and interaction with the current element.
             </summary>
@@ -1264,7 +1264,7 @@
             Defines base class for any form on any application's window.
             </summary>
         </member>
-        <member name="M:Aquality.WinAppDriver.Forms.Form.#ctor(OpenQA.Selenium.By,System.String,Aquality.WinAppDriver.Forms.IForm,System.Func{OpenQA.Selenium.Appium.Windows.WindowsDriver},Aquality.Selenium.Core.Elements.ElementState)">
+        <member name="M:Aquality.WinAppDriver.Forms.Form.#ctor(OpenQA.Selenium.By,System.String,Aquality.WinAppDriver.Forms.IForm,System.Func{OpenQA.Selenium.Appium.Windows.WincoreDriver},Aquality.Selenium.Core.Elements.ElementState)">
             <summary>
             Constructor with parameters.
             </summary>
@@ -1364,7 +1364,7 @@
             Defines base class for a separate window of any application.
             </summary>
         </member>
-        <member name="M:Aquality.WinAppDriver.Forms.Window.#ctor(OpenQA.Selenium.By,System.String,System.Func{OpenQA.Selenium.Appium.Windows.WindowsDriver})">
+        <member name="M:Aquality.WinAppDriver.Forms.Window.#ctor(OpenQA.Selenium.By,System.String,System.Func{OpenQA.Selenium.Appium.Windows.WincoreDriver})">
             <summary>
             Constructor with parameters.
             </summary>
@@ -1376,7 +1376,7 @@
             <summary>
             Returns native handle of the current window. 
             If the window element is top level window, this value could be used to start the driver for already running application, e.g.:
-            class CoreChromeWindow(WindowsDriver rootSession) : Window(MobileBy.ClassName("Chrome_WidgetWin_1"), nameof(CoreChromeWindow), () => rootSession)
+            class CoreChromeWindow(WincoreDriver rootSession) : Window(MobileBy.ClassName("Chrome_WidgetWin_1"), nameof(CoreChromeWindow), () => rootSession)
             AqualityServices.SetWindowHandleApplicationFactory(rootSession => new CoreChromeWindow(rootSession).NativeWindowHandle);
             </summary>
         </member>

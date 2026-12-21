@@ -28,7 +28,7 @@ namespace Aquality.WinAppDriver.Applications
             return new Application(() => GetApplicationSession(driverServerUri), () => GetRootSession(driverServerUri));
         }
 
-        protected virtual WindowsDriver GetApplicationSession(Uri driverServerUri)
+        protected virtual WincoreDriver GetApplicationSession(Uri driverServerUri)
         {
             var options = DriverSettings.AppiumOptions;
             var appPath = options.App;
@@ -36,16 +36,16 @@ namespace Aquality.WinAppDriver.Applications
             return CreateSession(driverServerUri, options);
         }
 
-        protected virtual WindowsDriver GetRootSession(Uri driverServerUri)
+        protected virtual WincoreDriver GetRootSession(Uri driverServerUri)
         {
             var options = DriverSettings.AppiumOptions; 
             options.App = "Root";
             return CreateSession(driverServerUri, options);
         }
 
-        protected virtual WindowsDriver CreateSession(Uri driverServerUri, AppiumOptions appliumOptions)
+        protected virtual WincoreDriver CreateSession(Uri driverServerUri, AppiumOptions appliumOptions)
         {
-            return new WindowsDriver(driverServerUri, appliumOptions, timeoutConfiguration.Command);
+            return new WincoreDriver(driverServerUri, appliumOptions, timeoutConfiguration.Command);
         }
     }
 }

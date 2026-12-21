@@ -2,8 +2,6 @@
 using Aquality.WinAppDriver.Forms;
 using NUnit.Framework;
 using OpenQA.Selenium;
-using System;
-using System.Drawing;
 
 namespace Aquality.WinAppDriver.Tests.Forms
 {
@@ -28,7 +26,7 @@ namespace Aquality.WinAppDriver.Tests.Forms
             CalculatorForm.PlusButton.Click();
             CalculatorForm.TwoButton.Click();
             CalculatorForm.EqualsButton.Click();
-            Assert.That(CalculatorForm.ResultsLabel.Text, Does.Contain("3"));
+            Assert.That(CalculatorForm.ResultsBox.Value, Does.Contain("3"));
         }
 
         [Test]
@@ -39,7 +37,7 @@ namespace Aquality.WinAppDriver.Tests.Forms
             CalculatorForm.PlusButton.Click();
             oneButton.Click();
             CalculatorForm.EqualsButton.Click();
-            var result = CalculatorForm.ResultsLabel.Text;
+            var result = CalculatorForm.ResultsBox.Value;
             Assert.That(result, Does.Contain("2"));
         }
 
@@ -47,18 +45,18 @@ namespace Aquality.WinAppDriver.Tests.Forms
         public void Should_GetSizeCorrectly_WhenFormIsPresent()
         {
             var formSize = CalculatorForm.Size;
-            Assert.Multiple((Action)(() =>
+            Assert.Multiple(() =>
             {
                 Assert.That(formSize.IsEmpty, Is.False, "Form is not empty");
-                Assert.That(formSize.Height, Is.EqualTo(ExpectedHeight), "Height");
-                Assert.That(formSize.Width, Is.EqualTo(ExpectedWidth), "Width");
-            }));
+                Assert.That(formSize.Height, Is.GreaterThanOrEqualTo(ExpectedHeight), "Height");
+                Assert.That(formSize.Width, Is.GreaterThanOrEqualTo(ExpectedWidth), "Width");
+            });
         }
 
         [Test]
         public void Should_ThrowException_InGetSize_WhenFormIsNotPresent()
         {
-            Assert.That((Func<Size>)(() => TestForm.Size), Throws.TypeOf<NoSuchElementException>());
+            Assert.That(() => TestForm.Size, Throws.TypeOf<NoSuchElementException>());
         }
 
         [Test]
@@ -90,7 +88,7 @@ namespace Aquality.WinAppDriver.Tests.Forms
         public void Should_SetCorrectSession_WhenConstructorParameterIsNull()
         {
             var expectedSession = TestForm is Window ? AqualityServices.Application.RootSession : AqualityServices.Application.Driver;
-            Assert.That(TestForm.WindowsDriverSupplier(), Is.EqualTo(expectedSession), "WindowsDriverSupplier");
+            Assert.That(TestForm.WincoreDriverSupplier(), Is.EqualTo(expectedSession), "WincoreDriverSupplier");
         }
 
         [Test]

@@ -10,10 +10,10 @@ namespace Aquality.WinAppDriver.Applications
     {
         private const string WindowHandleCapability = "appTopLevelWindow";
         private readonly Uri driverServerUri;
-        private readonly Func<WindowsDriver, string> getWindowHandleFunction;
+        private readonly Func<WincoreDriver, string> getWindowHandleFunction;
         private readonly bool isRemote;
 
-        public WindowHandleApplicationFactory(Uri driverServerUri, Func<WindowsDriver, string> getWindowHandleFunction)
+        public WindowHandleApplicationFactory(Uri driverServerUri, Func<WincoreDriver, string> getWindowHandleFunction)
             : base()
         {
             this.driverServerUri = driverServerUri;
@@ -31,7 +31,7 @@ namespace Aquality.WinAppDriver.Applications
             }
         }
 
-        protected override WindowsDriver GetApplicationSession(Uri driverServerUri)
+        protected override WincoreDriver GetApplicationSession(Uri driverServerUri)
         {
             var options = DriverSettings.AppiumOptions;
             options.App = null;
@@ -39,7 +39,7 @@ namespace Aquality.WinAppDriver.Applications
             return CreateSession(driverServerUri, options);
         }
 
-        protected override WindowsDriver CreateSession(Uri driverServerUri, AppiumOptions appliumOptions)
+        protected override WincoreDriver CreateSession(Uri driverServerUri, AppiumOptions appliumOptions)
         {
             var session = base.CreateSession(driverServerUri, appliumOptions);
             if (isRemote)

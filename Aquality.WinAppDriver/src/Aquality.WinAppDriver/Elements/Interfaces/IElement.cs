@@ -15,7 +15,7 @@ namespace Aquality.WinAppDriver.Elements.Interfaces
         /// <summary>
         /// Provides access to WinAppDriver session used for the search and interaction with the current element.
         /// </summary>
-        Func<WindowsDriver> WindowsDriverSupplier { get; }
+        Func<WincoreDriver> WincoreDriverSupplier { get; }
 
         /// <summary>
         /// Provides access to <see cref="IKeyboardActions"/> against the current element.
@@ -34,5 +34,19 @@ namespace Aquality.WinAppDriver.Elements.Interfaces
         /// <returns></returns>
         /// <exception cref="OpenQA.Selenium.NoSuchElementException">Thrown if element was not found.</exception>
         new AppiumElement GetElement(TimeSpan? timeout = null);
+
+        /// <summary>
+        /// Gets the value of the specified attribute, using the GetAttribute or GetProperty method of AppiumElement.
+        /// </summary>
+        /// <param name="attr">The attribute(property) name.</param>
+        /// <returns>The attribute(property) value.</returns>
+        new string GetAttribute(string attr);
+
+        /// <summary>
+        /// Gets the value of the specified property, using the GetProperty method of AppiumElement.
+        /// </summary>
+        /// <param name="property">The property name.</param>
+        /// <returns>The property value.</returns>
+        string GetProperty(string property);
     }
 }

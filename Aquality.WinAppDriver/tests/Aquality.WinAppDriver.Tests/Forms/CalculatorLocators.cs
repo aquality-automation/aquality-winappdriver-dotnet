@@ -5,7 +5,9 @@ namespace Aquality.WinAppDriver.Tests.Forms
 {
     public static class CalculatorLocators
     {
-        public static By WindowLocator => By.Name("Day Maxi Calc  v.1.5 Freeware");
+        public static By WindowLocator => By.Name("Day Maxi Calc  v.1.5 Freeware"); 
+        
+        public static By WindowAsParentLocator => By.XPath("//Window[@Name='Day Maxi Calc  v.1.5 Freeware']");
 
         public static By LeftArgumentTextBox => MobileBy.AccessibilityId("50");
 
@@ -23,8 +25,8 @@ namespace Aquality.WinAppDriver.Tests.Forms
 
         public static By MaximizeButton => By.Name("Maximize");
 
-        public static By ResultsLabel => MobileBy.AccessibilityId("48");
+        public static By ResultsBox => MobileBy.AccessibilityId("48");
 
-        public static By ResultsLabelByXPath => By.XPath(".//*[@AutomationId='48']");
+        public static By ResultsBoxByXPath => By.XPath(".//*[@AutomationId='48']");
     }
 }

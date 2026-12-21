@@ -35,12 +35,12 @@ namespace Aquality.WinAppDriver.Elements
             By locator, 
             string name, 
             Func<ISearchContext> searchContextSupplier = null,
-            Func<WindowsDriver> customSessionSupplier = null,
+            Func<WincoreDriver> customSessionSupplier = null,
             ElementState elementState = ElementState.ExistsInAnyState) 
             : base(ConvertCssSelector(locator), name, elementState)
         {
             this.searchContextSupplier = searchContextSupplier;
-            WindowsDriverSupplier = customSessionSupplier ?? (() => AqualityServices.Application.Driver);
+            WincoreDriverSupplier = customSessionSupplier ?? (() => AqualityServices.Application.Driver);
             this.elementState = elementState;
         }
 
@@ -75,15 +75,15 @@ namespace Aquality.WinAppDriver.Elements
 
         protected override CoreElementFactory Factory => CustomFactory;
 
-        protected virtual IElementFactory CustomFactory => new ElementFactory(ConditionalWait, Finder, LocalizationManager, driverSessionSupplier: WindowsDriverSupplier);
+        protected virtual IElementFactory CustomFactory => new ElementFactory(ConditionalWait, Finder, LocalizationManager, driverSessionSupplier: WincoreDriverSupplier);
 
-        public virtual Func<WindowsDriver> WindowsDriverSupplier { get; }
+        public virtual Func<WincoreDriver> WincoreDriverSupplier { get; }
 
-        public virtual IKeyboardActions KeyboardActions => new KeyboardActions(this, ElementType, WindowsDriverSupplier, LocalizedLogger, ActionRetrier);
+        public virtual IKeyboardActions KeyboardActions => new KeyboardActions(this, ElementType, WincoreDriverSupplier, LocalizedLogger, ActionRetrier);
 
-        public virtual IMouseActions MouseActions => new MouseActions(this, ElementType, WindowsDriverSupplier, LocalizedLogger, ActionRetrier);
+        public virtual IMouseActions MouseActions => new MouseActions(this, ElementType, WincoreDriverSupplier, LocalizedLogger, ActionRetrier);
 
-        protected override CoreElementFinder Finder => new WindowsElementFinder(LocalizedLogger, ConditionalWait, searchContextSupplier ?? WindowsDriverSupplier);
+        protected override CoreElementFinder Finder => new WindowsElementFinder(LocalizedLogger, ConditionalWait, searchContextSupplier ?? WincoreDriverSupplier);
 
         protected override ILocalizedLogger LocalizedLogger => AqualityServices.LocalizedLogger;
 
@@ -95,5 +95,26 @@ namespace Aquality.WinAppDriver.Elements
         {
             return (AppiumElement) base.GetElement(timeout);
         }
-    }
+
+        public override string GetAttribute(string attr)
+        {
+            LogElementAction("loc.el.getattr", attr);
+            var value = DoWithRetry(() =>
+            {
+                var element = GetElement();
+				return element.GetAttribute(attr) ?? element.GetProperty(attr);
+            });
+            LogElementAction("loc.el.attr.value", attr, value);
+
+            return value;
+        }
+
+        public virtual string GetProperty(string property)
+		{
+			LogElementAction("loc.el.getprop", property);
+			var value = DoWithRetry(() => GetElement().GetProperty(property));
+			LogElementAction("loc.el.prop.value", property, value);
+			return value;
+		}
+	}
 }

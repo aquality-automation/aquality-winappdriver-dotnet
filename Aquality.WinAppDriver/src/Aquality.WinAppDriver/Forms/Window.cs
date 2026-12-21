@@ -2,7 +2,7 @@
 using OpenQA.Selenium;
 using System;
 using System.Collections.Generic;
-using WindowsDriverSupplier = System.Func<OpenQA.Selenium.Appium.Windows.WindowsDriver>;
+using WincoreDriverSupplier = System.Func<OpenQA.Selenium.Appium.Windows.WincoreDriver>;
 
 namespace Aquality.WinAppDriver.Forms
 {
@@ -17,7 +17,7 @@ namespace Aquality.WinAppDriver.Forms
         /// <param name="locator">Unique locator of the window.</param>
         /// <param name="name">Name of the window.</param>
         /// <param name="customSessionSupplier">Custom WinAppDriver session supplier.</param>
-        protected Window(By locator, string name, WindowsDriverSupplier customSessionSupplier = null) 
+        protected Window(By locator, string name, WincoreDriverSupplier customSessionSupplier = null) 
             : base(locator, name, customSessionSupplier: ResolveWindowsSessionSupplier(customSessionSupplier))
         {
         }
@@ -25,12 +25,12 @@ namespace Aquality.WinAppDriver.Forms
         /// <summary>
         /// Returns native handle of the current window. 
         /// If the window element is top level window, this value could be used to start the driver for already running application, e.g.:
-        /// class CoreChromeWindow(WindowsDriver rootSession) : Window(MobileBy.ClassName("Chrome_WidgetWin_1"), nameof(CoreChromeWindow), () => rootSession)
+        /// class CoreChromeWindow(WincoreDriver rootSession) : Window(MobileBy.ClassName("Chrome_WidgetWin_1"), nameof(CoreChromeWindow), () => rootSession)
         /// AqualityServices.SetWindowHandleApplicationFactory(rootSession => new CoreChromeWindow(rootSession).NativeWindowHandle);
         /// </summary>
-        public string NativeWindowHandle => int.Parse(ActionRetrier.DoWithRetry(() => GetAttribute("NativeWindowHandle"), new List<Type>{ typeof(NoSuchElementException) })).ToString("x");
+        public string NativeWindowHandle => ActionRetrier.DoWithRetry(() => GetProperty("NativeWindowHandle"), new List<Type>{ typeof(NoSuchElementException) });
 
-        private static WindowsDriverSupplier ResolveWindowsSessionSupplier(WindowsDriverSupplier customSessionSupplier)
+        private static WincoreDriverSupplier ResolveWindowsSessionSupplier(WincoreDriverSupplier customSessionSupplier)
         {
             return customSessionSupplier ?? (() => AqualityServices.Application.RootSession);
         }

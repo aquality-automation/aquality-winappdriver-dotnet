@@ -22,17 +22,15 @@ namespace Aquality.WinAppDriver.Tests.Forms
 
         public IButton MaximizeButton => ElementFactory.GetButton(CalculatorLocators.MaximizeButton, "Maximize");
 
-        public ILabel ResultsLabel => ElementFactory.GetLabel(CalculatorLocators.ResultsLabel, "Results bar");
+        public ITextBox ResultsBox => ElementFactory.GetTextBox(CalculatorLocators.ResultsBox, "Results bar");
 
-        public IElement NumberPad => ElementFactory.GetButton(CalculatorLocators.WindowLocator, "Number pad");
-
-        public CalculatorForm() : base(CalculatorLocators.WindowLocator, "Calculator")
+        public CalculatorForm() : base(CalculatorLocators.WindowAsParentLocator, "Calculator")
         {
         }
 
         protected override IDictionary<string, IElement> ElementsForVisualization => new Dictionary<string, IElement>
         {
-            { NumberPad.Name, NumberPad },
+            { ResultsBox.Name, ResultsBox },
             { MaximizeButton.Name, MaximizeButton }
         };
     }
