@@ -15,7 +15,7 @@ namespace Aquality.WinAppDriver.Actions
         [DllImport("User32")]
         private static extern short VkKeyScanA(char ch);
 
-        public KeyboardActions(ILocalizedLogger localizationLogger, Func<WindowsDriver> windowsDriverSupplier)
+        public KeyboardActions(ILocalizedLogger localizationLogger, Func<WincoreDriver> windowsDriverSupplier)
             : base(localizationLogger, windowsDriverSupplier)
         {
         }

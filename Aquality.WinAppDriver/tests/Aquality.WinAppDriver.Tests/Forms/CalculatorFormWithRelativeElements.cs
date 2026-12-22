@@ -12,6 +12,6 @@ namespace Aquality.WinAppDriver.Tests.Forms
 
         public new IButton EqualsButton => FindChildElement<IButton>(CalculatorLocators.EqualsButton, base.EqualsButton.Name);
 
-        public new ILabel ResultsLabel => FindChildElement<ILabel>(CalculatorLocators.ResultsLabelByXPath);
+        public new ITextBox ResultsBox => FindChildElement<ITextBox>(CalculatorLocators.ResultsBoxByXPath);
     }
 }

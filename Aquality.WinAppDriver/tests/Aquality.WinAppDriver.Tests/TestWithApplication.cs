@@ -17,8 +17,11 @@ namespace Aquality.WinAppDriver.Tests
                 if (TestContext.CurrentContext.Result.Outcome.Status != TestStatus.Passed)
                 {
                     TestContext.AddTestAttachment(new ScreenshotProvider(AqualityServices.Application).TakeScreenshot());
-                    File.WriteAllText("source.xml", AqualityServices.Application.Driver.PageSource, Encoding.UTF8);
-                    TestContext.AddTestAttachment("source.xml");
+                    if (AqualityServices.Application.IsApplicationSessionStarted)
+                    {
+                        File.WriteAllText("source.xml", AqualityServices.Application.Driver.PageSource, Encoding.UTF8);
+                        TestContext.AddTestAttachment("source.xml");
+                    }
                 }
                 
                 AqualityServices.Application.Quit();

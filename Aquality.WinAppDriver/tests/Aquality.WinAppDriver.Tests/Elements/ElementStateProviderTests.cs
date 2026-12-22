@@ -80,13 +80,13 @@ namespace Aquality.WinAppDriver.Tests.Elements
         [Test]
         public void Should_ThrowException_IfWaitForClickableEnded()
         {
-            Assert.That((Action)(() => EmptyButton.State.WaitForClickable(TimeSpan.Zero)), Throws.TypeOf<WebDriverTimeoutException>());
+            Assert.That(() => EmptyButton.State.WaitForClickable(TimeSpan.Zero), Throws.TypeOf<WebDriverTimeoutException>());
         }
 
         [Test]
         public void Should_FinishWaitForClickable_AfterClickaleElementIsFound()
         {
-            Assert.That((Action)(() => RightArgumentTextBox.State.WaitForClickable(TimeSpan.Zero)), Throws.Nothing);
+            Assert.That(() => RightArgumentTextBox.State.WaitForClickable(TimeSpan.Zero), Throws.Nothing);
         }
 
         [Test]

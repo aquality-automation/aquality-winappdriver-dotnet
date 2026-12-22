@@ -21,6 +21,6 @@ namespace Aquality.WinAppDriver.Tests.Forms
 
         IButton MaximizeButton { get; }
 
-        ILabel ResultsLabel { get; }
+        ITextBox ResultsBox { get; }
     }
 }

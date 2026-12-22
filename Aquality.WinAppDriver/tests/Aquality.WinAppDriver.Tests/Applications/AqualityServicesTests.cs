@@ -4,6 +4,7 @@ using Aquality.WinAppDriver.Applications;
 using Aquality.WinAppDriver.Tests.Forms;
 using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
+using OpenQA.Selenium.Appium;
 using System;
 
 namespace Aquality.WinAppDriver.Tests.Applications
@@ -19,7 +20,7 @@ namespace Aquality.WinAppDriver.Tests.Applications
             AqualityServices.Application.Driver.FindElement(calculatorForm.PlusButton.Locator).Click();
             AqualityServices.Application.Driver.FindElement(calculatorForm.TwoButton.Locator).Click();
             AqualityServices.Application.Driver.FindElement(calculatorForm.EqualsButton.Locator).Click();
-            var result = AqualityServices.Application.Driver.FindElement(calculatorForm.ResultsLabel.Locator).Text;
+            var result = AqualityServices.Application.Driver.FindElement(calculatorForm.ResultsBox.Locator).GetProperty("Value");
             Assert.That(result, Does.Contain("3"));
         }
 
@@ -30,7 +31,7 @@ namespace Aquality.WinAppDriver.Tests.Applications
             AqualityServices.Get<IElementFinder>().FindElement(calculatorForm.PlusButton.Locator).Click();
             AqualityServices.Get<IElementFinder>().FindElement(calculatorForm.TwoButton.Locator).Click();
             AqualityServices.Get<IElementFinder>().FindElement(calculatorForm.EqualsButton.Locator).Click();
-            var result = AqualityServices.Get<IElementFinder>().FindElement(calculatorForm.ResultsLabel.Locator).Text;
+            var result = ((AppiumElement)AqualityServices.Get<IElementFinder>().FindElement(calculatorForm.ResultsBox.Locator)).GetProperty("Value");
             Assert.That(result, Does.Contain("3"));
         }
 
@@ -98,6 +99,8 @@ namespace Aquality.WinAppDriver.Tests.Applications
         public void Should_BeAbleCheck_IsApplicationNotStarted()
         {
             Assert.That(AqualityServices.IsApplicationStarted, Is.False, "Application is not started");
+            Assert.That(AqualityServices.Application.IsApplicationSessionStarted, Is.False, "Application session is not started");
+            Assert.That(AqualityServices.Application.IsRootSessionStarted, Is.False, "Root session is not started");
         }
 
         [Test]
@@ -105,6 +108,8 @@ namespace Aquality.WinAppDriver.Tests.Applications
         {
             AqualityServices.Application.Driver.Manage();
             Assert.That(AqualityServices.IsApplicationStarted, Is.True, "Application is started");
+            Assert.That(AqualityServices.Application.IsApplicationSessionStarted, Is.True, "Application session is started");
+            Assert.That(AqualityServices.Application.IsRootSessionStarted, Is.False, "Root session should not be started");
         }
     }
 }

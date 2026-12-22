@@ -15,7 +15,7 @@ namespace Aquality.WinAppDriver.Elements
             By locator,
             string name,
             Func<ISearchContext> searchContextSupplier = null,
-            Func<WindowsDriver> customSessionSupplier = null,
+            Func<WincoreDriver> customSessionSupplier = null,
             ElementState elementState = ElementState.ExistsInAnyState) 
             : base(locator, name, searchContextSupplier, customSessionSupplier, elementState)
         {

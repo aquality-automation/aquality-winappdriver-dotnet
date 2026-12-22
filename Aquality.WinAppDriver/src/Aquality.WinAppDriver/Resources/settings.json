@@ -4,9 +4,7 @@
   "driverSettings": {
     "capabilities": {
       "app": "./Resources/Applications/Day Maxi Calc.exe",
-      "platformVersion": "10",
       "platformName": "Windows",
-      "deviceName": "WindowsPC",
       "newCommandTimeout": "2000"
     }
   },

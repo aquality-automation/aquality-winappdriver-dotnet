@@ -15,7 +15,7 @@ stages:
     displayName: Analyse code with SonarQube
 
     steps:
-    - task: SonarCloudPrepare@3
+    - task: SonarCloudPrepare@5
       displayName: 'Prepare SonarCloud analysis'
       inputs:
         SonarCloud: 'SonarCloud'
@@ -33,13 +33,13 @@ stages:
         projects: Aquality.WinAppDriver/Aquality.WinAppDriver.sln
         arguments: -c $(buildConfiguration)
         
-    - task: SonarCloudAnalyze@3
+    - task: SonarCloudAnalyze@5
       inputs:
         jdkversion: 'JAVA_HOME_17_X64'
       displayName: 'Run SonarCloud code analysis'
       continueOnError: true
 
-    - task: SonarCloudPublish@3
+    - task: SonarCloudPublish@5
       displayName: 'Publish SonarCloud quality gate results'
       inputs:
         pollingTimeoutSec: '300'
@@ -58,10 +58,11 @@ stages:
         width: '1920'
         height: '1080'
         
-    - task: NodeTool@0
+    - task: UseNode@1
       displayName: 'Install Node.js'
       inputs:
-        versionSpec: '22.x'
+        versionSource: 'spec'
+        version: '24.x'
 
     - task: CmdLine@2
       displayName: 'Install Appium'
@@ -73,20 +74,20 @@ stages:
             echo "Appium installed"
 
     - task: CmdLine@2
-      displayName: 'Install Appium Windows Driver'
+      displayName: 'Install Appium Wincore Driver'
       inputs:
         script: |
-          echo "Installing Appium Windows Driver"
-          appium driver install windows
+          echo "Installing Appium Wincore Driver"
+          appium driver install --source=npm appium-wincore-driver
           appium driver list
-          echo "Appium Windows Driver installed"
+          echo "Appium Wincore Driver installed"
             
     - task: CmdLine@2
       displayName: 'Run Appium doctor'
       inputs:
         script: |
           echo " Running Appium doctor"
-          appium driver doctor windows
+          appium driver doctor wincore
           echo "Appium doctor executed"
 
     - task: CmdLine@2

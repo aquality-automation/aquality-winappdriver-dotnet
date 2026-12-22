@@ -11,14 +11,29 @@ namespace Aquality.WinAppDriver.Applications
     public interface IWindowsApplication : IApplication
     {
         /// <summary>
-        /// Provides instance of Windows Driver for current application.
+        /// Provides instance of Wincore Driver for current application.
         /// </summary>
-        new WindowsDriver Driver { get; }
+        new WincoreDriver Driver { get; }
 
         /// <summary>
-        /// Provides instance of Windows Driver for desktop session.
+        /// Provides instance of Wincore Driver for desktop session.
         /// </summary>
-        WindowsDriver RootSession { get; }
+        WincoreDriver RootSession { get; }
+
+        /// <summary>
+        /// Defines if the root session is already started or not.
+        /// </summary>
+        bool IsRootSessionStarted { get; }
+
+        /// <summary>
+        /// Defines if the application session is already started or not.
+        /// </summary>
+        bool IsApplicationSessionStarted { get; }
+
+        /// <summary>
+        /// Defines if any of sessions (application, root) is already started or not.
+        /// </summary>
+        new bool IsStarted { get; }
 
         /// <summary>
         /// Provides methods representing basic keyboard actions.

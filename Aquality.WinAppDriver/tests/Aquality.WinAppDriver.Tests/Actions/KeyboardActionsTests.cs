@@ -18,9 +18,9 @@ namespace Aquality.WinAppDriver.Tests.Actions
 
         protected static ITextBox RightArgumentTextBox => new CalculatorForm().RightArgumentTextBox;
 
-        protected static readonly ModifierKey[] modifierKeys = Enum.GetValues(typeof(ModifierKey)) as ModifierKey[];
+        protected static readonly ModifierKey[] modifierKeys = Enum.GetValues<ModifierKey>();
 
-        protected static readonly ActionKey[] actionKeys = Enum.GetValues(typeof(ActionKey)) as ActionKey[];
+        protected static readonly ActionKey[] actionKeys = Enum.GetValues<ActionKey>();
 
         protected static readonly Action<IKeyboardActions>[] actionToMinimizeWindow =
         [
@@ -39,7 +39,7 @@ namespace Aquality.WinAppDriver.Tests.Actions
         [Test]
         public void Should_SendClosingKeys_ViaKeyboardActions()
         {
-            Assert.That((Action)(() => KeyboardActions.SendKeysWithKeyHold(Keys.F4, ModifierKey.Alt, mayDisappear: false)), Throws.Nothing);
+            Assert.That(() => KeyboardActions.SendKeysWithKeyHold(Keys.F4, ModifierKey.Alt, mayDisappear: false), Throws.Nothing);
         }
 
         [Test]
@@ -111,14 +111,14 @@ namespace Aquality.WinAppDriver.Tests.Actions
         public void Should_NotThrow_WhenHoldModifierKeys_ViaKeyboardActions([ValueSource(nameof(modifierKeys))] ModifierKey modifierKey)
         {
             RightArgumentTextBox.Click();
-            Assert.That((Action)(() => KeyboardActions.SendKeysWithKeyHold(ValueToSend, modifierKey)), Throws.Nothing);
+            Assert.That(() => KeyboardActions.SendKeysWithKeyHold(ValueToSend, modifierKey), Throws.Nothing);
         }
 
         [Test]
         public void Should_NotThrow_WhenSendKeyTwice_ViaKeyboardActions([ValueSource(nameof(actionKeys))] ActionKey actionKey)
         {
             RightArgumentTextBox.Click();
-            Assert.That((Action)(() => KeyboardActions.SendKeys(actionKey, times: 2)), Throws.Nothing);
+            Assert.That(() => KeyboardActions.SendKeys(actionKey, times: 2), Throws.Nothing);
         }
     }
 }

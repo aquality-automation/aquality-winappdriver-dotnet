@@ -20,13 +20,13 @@ namespace Aquality.WinAppDriver.Tests.Elements
             calculatorForm.PlusButton.Click();
             calculatorForm.TwoButton.Click();
             calculatorForm.EqualsButton.Click();
-            Assert.That(calculatorForm.ResultsLabel.Text, Does.Contain("3"));
+            Assert.That(calculatorForm.ResultsBox.Value, Does.Contain("3"));
         }
         
         [Test]
         public void Should_FindChildElements_ViaElementFactory()
         {
-            Assert.That(Factory.FindChildElement<Button>(calculatorForm.NumberPad, calculatorForm.OneButton.Locator).GetElement(TimeSpan.Zero), Is.Not.Null);
+            Assert.That(Factory.FindChildElement<Button>(calculatorForm, calculatorForm.OneButton.Locator).GetElement(TimeSpan.Zero), Is.Not.Null);
         }
 
         [Test]

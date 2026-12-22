@@ -30,7 +30,7 @@ namespace Aquality.WinAppDriver.Actions
             }
         }
 
-        public MouseActions(ILocalizedLogger localizedLogger, Func<WindowsDriver> windowsDriverSupplier)
+        public MouseActions(ILocalizedLogger localizedLogger, Func<WincoreDriver> windowsDriverSupplier)
             : base(localizedLogger, windowsDriverSupplier)
         {
         }
@@ -50,7 +50,7 @@ namespace Aquality.WinAppDriver.Actions
             }
             if (duration != null)
             {
-                parameters.Add("durationMs", duration?.TotalMilliseconds);
+                parameters.Add("durationMs", duration.Value.TotalMilliseconds);
             }
             return parameters;
         }
@@ -88,7 +88,7 @@ namespace Aquality.WinAppDriver.Actions
             }
             if (interClickDelay != null)
             {
-                parameters.Add("interClickDelayMs", interClickDelay?.TotalMilliseconds);
+                parameters.Add("interClickDelayMs", interClickDelay.Value.TotalMilliseconds);
             }
             Point cursor = default;
             if (x == null || y == null)

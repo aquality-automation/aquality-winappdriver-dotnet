@@ -1,6 +1,5 @@
 ﻿using Aquality.WinAppDriver.Applications;
 using Aquality.WinAppDriver.Configurations;
-using Aquality.WinAppDriver.Extensions;
 using Aquality.WinAppDriver.Tests.Forms;
 using NUnit.Framework;
 

@@ -12,6 +12,13 @@
         string Value { get; }
 
         /// <summary>
+        /// Gets text value of an element.
+        /// </summary>
+        /// <param name="secret">Should the typing text be hidden in logs or not. False by default.</param>
+        /// <value>String representation of element's value</value>
+        string GetValue(bool secret = false);
+
+        /// <summary>
         /// Type text in an element.
         /// </summary>
         /// <param name="value">Text to type.</param>

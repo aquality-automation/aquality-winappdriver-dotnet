@@ -17,7 +17,7 @@ namespace Aquality.WinAppDriver.Configurations
         private const string DriverSettingsPath = ".driverSettings";
         private const string ApplicationPathJPath = DriverSettingsPath + ".applicationPath";
         private const string AppCapabilityKey = "app";
-        private const string AutomationName = "Windows";
+        private const string AutomationName = "Wincore";
 
         private readonly ISettingsFile settingsFile;
 

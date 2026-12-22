@@ -11,21 +11,24 @@ namespace Aquality.WinAppDriver.Elements
     /// </summary>
     public class TextBox : Element, ITextBox
     {
-        private const string SecretMask = "*********";
-
         protected internal TextBox(
             By locator,
             string name,
             Func<ISearchContext> searchContextSupplier = null,
-            Func<WindowsDriver> customSessionSupplier = null,
+            Func<WincoreDriver> customSessionSupplier = null,
             ElementState elementState = ElementState.ExistsInAnyState)
             : base(locator, name, searchContextSupplier, customSessionSupplier, elementState)
         {
         }
 
-        public string Value => GetAttribute("Value.Value");
+        public string Value => GetValue(secret: false);
 
         protected override string ElementType => LocalizationManager.GetLocalizedMessage("loc.text.field");
+
+        public string GetValue(bool secret = false)
+        {            
+            return GetProperty("Value", secret);
+        }
 
         public void ClearAndType(string value, bool secret = false)
         {

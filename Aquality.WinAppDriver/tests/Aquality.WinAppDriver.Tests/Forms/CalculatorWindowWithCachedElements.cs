@@ -21,9 +21,9 @@ namespace Aquality.WinAppDriver.Tests.Forms
 
         public IButton MaximizeButton { get; }
 
-        public ILabel ResultsLabel { get; }
+        public ITextBox ResultsBox { get; }
 
-        public CalculatorWindowWithCachedElements() : base(CalculatorLocators.WindowLocator, "Calculator")
+        public CalculatorWindowWithCachedElements() : base(CalculatorLocators.WindowAsParentLocator, "Calculator")
         {
             LeftArgumentTextBox = RelativeElementFactory.GetTextBox(CalculatorLocators.LeftArgumentTextBox, "Left Argument");
             RightArgumentTextBox = RelativeElementFactory.GetTextBox(CalculatorLocators.RightArgumentTextBox, "Right Argument");
@@ -33,7 +33,7 @@ namespace Aquality.WinAppDriver.Tests.Forms
             EqualsButton = RelativeElementFactory.GetButton(CalculatorLocators.EqualsButton, "=");
             EmptyButton = RelativeElementFactory.GetButton(CalculatorLocators.EmptyButton, "Empty Button");
             MaximizeButton = RelativeElementFactory.GetButton(CalculatorLocators.MaximizeButton, "Maximize");
-            ResultsLabel = RelativeElementFactory.GetLabel(CalculatorLocators.ResultsLabel, "Results bar");
+            ResultsBox = RelativeElementFactory.GetTextBox(CalculatorLocators.ResultsBox, "Results bar");
         }
     }
 }
