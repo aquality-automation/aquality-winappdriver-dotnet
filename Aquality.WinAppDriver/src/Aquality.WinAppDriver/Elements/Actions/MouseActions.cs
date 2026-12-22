@@ -18,6 +18,7 @@ namespace Aquality.WinAppDriver.Elements.Actions
     /// </summary>
     public class MouseActions : WinAppDriver.Actions.MouseActions, IMouseActions
     {
+        private const string StartElementIdParameterName = "startElementId";
         private readonly IElement element;
         private readonly string elementType;
         private readonly ILocalizedLogger localizedLogger;
@@ -45,7 +46,7 @@ namespace Aquality.WinAppDriver.Elements.Actions
         /// </summary>
         /// <param name="script">Script to be executed.</param>
         /// <param name="parameters">Script parameters.</param>
-        /// <param name="elementIdParameterName"/>
+        /// <param name="elementIdParameterName">Name of the parameter for the element ID.</param>
         /// <returns>Result of the script execution.</returns>
         protected virtual object PerformMouseAction(string script, Dictionary<string, object> parameters, string elementIdParameterName = "elementId")
         {
@@ -79,7 +80,7 @@ namespace Aquality.WinAppDriver.Elements.Actions
             }
             if (interClickDelay != null)
             {
-                parameters.Add("interClickDelayMs", interClickDelay?.TotalMilliseconds);
+                parameters.Add("interClickDelayMs", interClickDelay.Value.TotalMilliseconds);
             }
             if (parameters.Count > 1)
             {
@@ -109,7 +110,7 @@ namespace Aquality.WinAppDriver.Elements.Actions
             var parameters = ResolveParameters(modifierKeys, duration);
             LogAction("loc.mouse.draganddrop", target.GetElementType(), target.Name);
             parameters.Add("endElementId", target.GetElement().Id);
-            PerformMouseAction("windows: clickAndDrag", parameters, "startElementId");
+            PerformMouseAction("windows: clickAndDrag", parameters, StartElementIdParameterName);
         }
 
         public void DragAndDrop(int endX, int endY, IList<ModifierKey> modifierKeys = null, TimeSpan? duration = null)
@@ -118,7 +119,7 @@ namespace Aquality.WinAppDriver.Elements.Actions
             LogAction("loc.mouse.draganddrop.tocoordinates", endX, endY);
             parameters.Add("endX", endX);
             parameters.Add("endY", endY);
-            PerformMouseAction("windows: clickAndDrag", parameters, "startElementId");
+            PerformMouseAction("windows: clickAndDrag", parameters, StartElementIdParameterName);
         }
 
         public void DragAndDropToOffset(int offsetX, int offsetY, IList<ModifierKey> modifierKeys = null, TimeSpan? duration = null)
@@ -138,7 +139,7 @@ namespace Aquality.WinAppDriver.Elements.Actions
             var parameters = ResolveParameters(modifierKeys, duration);
             LogAction("loc.mouse.hover", endElement.GetElementType(), endElement.Name);
             parameters.Add("endElementId", endElement.GetElement().Id);
-            PerformMouseAction("windows: hover", parameters, "startElementId");
+            PerformMouseAction("windows: hover", parameters, StartElementIdParameterName);
         }
 
         public void Hover(int endX, int endY, IList<ModifierKey> modifierKeys = null, TimeSpan? duration = null)
@@ -147,7 +148,7 @@ namespace Aquality.WinAppDriver.Elements.Actions
             parameters.Add("endX", endX);
             parameters.Add("endY", endY);
             LogMouseAction("loc.mouse.hover.withparameters", parameters);
-            PerformMouseAction("windows: hover", parameters, "startElementId");
+            PerformMouseAction("windows: hover", parameters, StartElementIdParameterName);
         }
 
         public void MoveFromElement(IList<ModifierKey> modifierKeys = null, TimeSpan? duration = null)

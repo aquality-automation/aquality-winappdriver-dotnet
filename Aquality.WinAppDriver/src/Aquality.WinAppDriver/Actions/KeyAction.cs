@@ -41,7 +41,7 @@ namespace Aquality.WinAppDriver.Actions
             var result = new Dictionary<string, object>();
             if (Pause != null)
             {
-                result.Add("pause", Pause?.TotalMilliseconds);
+                result.Add("pause", Pause.Value.TotalMilliseconds);
             }
             if (Text != null)
             {

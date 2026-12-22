@@ -109,13 +109,15 @@ namespace Aquality.WinAppDriver.Forms
         {
             get
             {
+#pragma warning disable S3011 // Reflection should not be used to increase accessibility of classes, methods, or fields
                 const BindingFlags bindingFlags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
+#pragma warning restore S3011 // Reflection should not be used to increase accessibility of classes, methods, or fields
                 var elementProperties = GetType().GetProperties(bindingFlags).Where(property => typeof(IElement).IsAssignableFrom(property.PropertyType))
                     .ToDictionary(property => property.Name, property => (IElement)property.GetValue(this));
-                var elementFields = GetType().GetFields(bindingFlags).Where(field => typeof(IElement).IsAssignableFrom(field.FieldType))
-                    .ToDictionary(field => elementProperties.Keys.Any(
-                        key => key.Equals(field.Name, StringComparison.InvariantCultureIgnoreCase)) ? $"_{field.Name}" : field.Name,
-                    field => (IElement)field.GetValue(this));
+                var elementFields = GetType().GetFields(bindingFlags).Where(@field => typeof(IElement).IsAssignableFrom(@field.FieldType))
+                    .ToDictionary(@field => elementProperties.Keys.Any(
+                        key => key.Equals(@field.Name, StringComparison.InvariantCultureIgnoreCase)) ? $"_{@field.Name}" : @field.Name,
+                    @field => (IElement)@field.GetValue(this));
                 return elementFields.Concat(elementProperties)
                     .ToDictionary(el => el.Key, el => el.Value);
             }

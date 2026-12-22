@@ -21,7 +21,9 @@ namespace Aquality.WinAppDriver.Extensions
             string elementType = null;
             if (element is Element)
             {
+#pragma warning disable S3011 // Reflection should not be used to increase accessibility of classes, methods, or fields
                 elementType = element.GetType().GetProperty("ElementType", BindingFlags.NonPublic | BindingFlags.Instance)?.GetValue(element).ToString();
+#pragma warning restore S3011 // Reflection should not be used to increase accessibility of classes, methods, or fields
             }
 
             return elementType ?? element.GetType().Name;
