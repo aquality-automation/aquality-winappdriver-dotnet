@@ -58,10 +58,11 @@ stages:
         width: '1920'
         height: '1080'
         
-    - task: NodeTool@0
+    - task: UseNode@1
       displayName: 'Install Node.js'
       inputs:
-        versionSpec: '24.x'
+        versionSource: 'spec'
+        version: '24.x'
 
     - task: CmdLine@2
       displayName: 'Install Appium'

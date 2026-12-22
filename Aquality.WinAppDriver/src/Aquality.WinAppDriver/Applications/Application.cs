@@ -48,9 +48,10 @@ namespace Aquality.WinAppDriver.Applications
             {
                 if (!IsSessionStarted(applicationSession))
                 {
-                    applicationSession = createApplicationSession();
+                    var session = createApplicationSession();
                     Logger.Info("loc.application.ready");
-                    applicationSession.Manage().Timeouts().ImplicitWait = implicitWait;
+                    SetImplicitWaitTimeoutOrThrow(session, implicitWait);
+                    applicationSession = session;
                 }
                 return applicationSession;
             }
@@ -64,10 +65,11 @@ namespace Aquality.WinAppDriver.Applications
         {
             get
             {
-                if (!Application.IsSessionStarted(rootSession))
+                if (!IsSessionStarted(rootSession))
                 {
-                    rootSession = createDesktopSession();
-                    rootSession.Manage().Timeouts().ImplicitWait = implicitWait;
+                    var session = createDesktopSession();
+                    SetImplicitWaitTimeoutOrThrow(session, implicitWait);
+                    rootSession = session;
                 }
                 return rootSession;
             }
@@ -80,6 +82,19 @@ namespace Aquality.WinAppDriver.Applications
         public virtual bool IsApplicationSessionStarted => IsSessionStarted(applicationSession);
 
         private static bool IsSessionStarted(WincoreDriver session) => session?.SessionId != null;
+
+        private static void SetImplicitWaitTimeoutOrThrow(WincoreDriver session, TimeSpan timeout)
+        {
+            try
+            {
+                session.Manage().Timeouts().ImplicitWait = timeout;
+            }
+            catch
+            {
+                session.Quit();
+                throw;
+            }
+        }
 
         /// <summary>
         /// Sets WinAppDriver ImplicitWait timeout. 
