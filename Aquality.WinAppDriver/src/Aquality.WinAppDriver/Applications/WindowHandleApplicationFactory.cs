@@ -31,7 +31,7 @@ namespace Aquality.WinAppDriver.Applications
             }
         }
 
-        protected override IWindowsApplication GetApplication(Uri uri)
+        protected override IWindowsApplication GetApplication(Uri driverServerUri)
         {
             WincoreDriver rootSession = null;
 
@@ -39,7 +39,7 @@ namespace Aquality.WinAppDriver.Applications
             {
                 if (rootSession?.SessionId == null)
                 {
-                    rootSession = base.GetRootSession(uri);
+                    rootSession = base.GetRootSession(driverServerUri);
                 }
 
                 return rootSession;
@@ -53,7 +53,7 @@ namespace Aquality.WinAppDriver.Applications
                     WindowHandleCapability,
                     getWindowHandleFunction(GetOrCreateRootSession()));
 
-                return CreateSession(uri, options);
+                return CreateSession(driverServerUri, options);
             }
 
             var application = new Application(CreateAttachedSession, GetOrCreateRootSession);
