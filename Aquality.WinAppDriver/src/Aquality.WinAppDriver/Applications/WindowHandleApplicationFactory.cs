@@ -33,42 +33,46 @@ namespace Aquality.WinAppDriver.Applications
 
         protected override IWindowsApplication GetApplication(Uri driverServerUri)
         {
-            WincoreDriver rootSession = null;
+            Application application = null;
+            WincoreDriver CreateAttachedSession() => GetApplicationSession(driverServerUri, application.RootSession);
 
-            WincoreDriver GetOrCreateRootSession()
+            application = new Application(CreateAttachedSession, () => GetRootSession(driverServerUri));
+
+            try
             {
-                if (rootSession?.SessionId == null)
+                _ = application.RootSession;
+            }
+            catch (Exception initializationException)
+            {
+                try
                 {
-                    rootSession = base.GetRootSession(driverServerUri);
+                    application.Quit();
+                }
+                catch (Exception cleanupException)
+                {
+                    initializationException.Data["RootSessionCleanupException"] = cleanupException;
                 }
 
-                return rootSession;
+                throw;
             }
-
-            WincoreDriver CreateAttachedSession()
-            {
-                var options = DriverSettings.AppiumOptions;
-                options.App = null;
-                options.AddAdditionalAppiumOption(
-                    WindowHandleCapability,
-                    getWindowHandleFunction(GetOrCreateRootSession()));
-
-                return CreateSession(driverServerUri, options);
-            }
-
-            var application = new Application(CreateAttachedSession, GetOrCreateRootSession);
-
-            // Register the shared root session with Application so Quit() owns its cleanup.
-            _ = application.RootSession;
 
             return application;
         }
 
-        protected override WincoreDriver GetApplicationSession(Uri driverServerUri)
+        /// <summary>
+        /// Creates an application session attached to a window discovered through the shared root session.
+        /// Override this method to customize attached-session creation in this factory.
+        /// </summary>
+        /// <remarks>Window-handle factories call this overload instead of the one-parameter
+        /// <see cref="ApplicationFactory.GetApplicationSession(Uri)"/> hook used by other factories.</remarks>
+        /// <param name="driverServerUri">Appium server URI.</param>
+        /// <param name="rootSession">The root session owned by the application.</param>
+        /// <returns>The session attached to the selected window.</returns>
+        protected virtual WincoreDriver GetApplicationSession(Uri driverServerUri, WincoreDriver rootSession)
         {
             var options = DriverSettings.AppiumOptions;
             options.App = null;
-            options.AddAdditionalAppiumOption(WindowHandleCapability, getWindowHandleFunction(GetRootSession(driverServerUri)));
+            options.AddAdditionalAppiumOption(WindowHandleCapability, getWindowHandleFunction(rootSession));
             return CreateSession(driverServerUri, options);
         }
 
