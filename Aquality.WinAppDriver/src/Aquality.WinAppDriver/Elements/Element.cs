@@ -23,6 +23,8 @@ namespace Aquality.WinAppDriver.Elements
 {
     public abstract class Element : CoreElement, IElement
     {
+        protected const string SecretMask = "*********";
+
         private static readonly IDictionary<string, Func<string, By>> LocatorConversionMap = new Dictionary<string, Func<string, By>>
         {
             { "By.Name", name => MobileBy.Name(name) },
@@ -109,11 +111,11 @@ namespace Aquality.WinAppDriver.Elements
             return value;
         }
 
-        public virtual string GetProperty(string property)
+        public virtual string GetProperty(string property, bool secret = false)
 		{
 			LogElementAction("loc.el.getprop", property);
 			var value = DoWithRetry(() => GetElement().GetProperty(property));
-			LogElementAction("loc.el.prop.value", property, value);
+			LogElementAction("loc.el.prop.value", property, secret ? SecretMask : value);
 			return value;
 		}
 	}

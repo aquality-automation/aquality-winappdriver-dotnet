@@ -22,6 +22,7 @@ namespace Aquality.WinAppDriver.Tests.Elements
         {
             rightArgumentTextBox.SendKeys(ExpectedValue);
             Assert.That(rightArgumentTextBox.Value, Is.EqualTo(ExpectedValue));
+            Assert.That(rightArgumentTextBox.GetValue(secret: true), Is.EqualTo(ExpectedValue));
         }
 
         [Test]

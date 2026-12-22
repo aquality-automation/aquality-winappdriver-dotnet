@@ -99,6 +99,8 @@ namespace Aquality.WinAppDriver.Tests.Applications
         public void Should_BeAbleCheck_IsApplicationNotStarted()
         {
             Assert.That(AqualityServices.IsApplicationStarted, Is.False, "Application is not started");
+            Assert.That(AqualityServices.Application.IsApplicationSessionStarted, Is.False, "Application session is not started");
+            Assert.That(AqualityServices.Application.IsRootSessionStarted, Is.False, "Root session is not started");
         }
 
         [Test]
@@ -106,6 +108,8 @@ namespace Aquality.WinAppDriver.Tests.Applications
         {
             AqualityServices.Application.Driver.Manage();
             Assert.That(AqualityServices.IsApplicationStarted, Is.True, "Application is started");
+            Assert.That(AqualityServices.Application.IsApplicationSessionStarted, Is.True, "Application session is started");
+            Assert.That(AqualityServices.Application.IsRootSessionStarted, Is.False, "Root session should not be started");
         }
     }
 }

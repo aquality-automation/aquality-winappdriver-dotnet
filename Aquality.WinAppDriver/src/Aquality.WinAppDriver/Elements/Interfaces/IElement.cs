@@ -46,7 +46,8 @@ namespace Aquality.WinAppDriver.Elements.Interfaces
         /// Gets the value of the specified property, using the GetProperty method of AppiumElement.
         /// </summary>
         /// <param name="property">The property name.</param>
+        /// <param name="secret">Should the property value be hidden in logs or not. False by default.</param>
         /// <returns>The property value.</returns>
-        string GetProperty(string property);
+        string GetProperty(string property, bool secret = false);
     }
 }

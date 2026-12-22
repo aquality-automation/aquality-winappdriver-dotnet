@@ -29,7 +29,7 @@ namespace Aquality.WinAppDriver.Tests
 
         private Image GetImage()
         {
-            using var stream = new MemoryStream(application.RootSession.GetScreenshot().AsByteArray);
+            using var stream = new MemoryStream((application.IsRootSessionStarted ? application.RootSession : application.Driver).GetScreenshot().AsByteArray);
             return Image.FromStream(stream);
         }
 

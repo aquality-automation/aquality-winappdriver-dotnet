@@ -31,6 +31,39 @@ namespace Aquality.WinAppDriver.Applications
             }
         }
 
+        protected override IWindowsApplication GetApplication(Uri uri)
+        {
+            WincoreDriver rootSession = null;
+
+            WincoreDriver GetOrCreateRootSession()
+            {
+                if (rootSession?.SessionId == null)
+                {
+                    rootSession = base.GetRootSession(uri);
+                }
+
+                return rootSession;
+            }
+
+            WincoreDriver CreateAttachedSession()
+            {
+                var options = DriverSettings.AppiumOptions;
+                options.App = null;
+                options.AddAdditionalAppiumOption(
+                    WindowHandleCapability,
+                    getWindowHandleFunction(GetOrCreateRootSession()));
+
+                return CreateSession(uri, options);
+            }
+
+            var application = new Application(CreateAttachedSession, GetOrCreateRootSession);
+
+            // Register the shared root session with Application so Quit() owns its cleanup.
+            _ = application.RootSession;
+
+            return application;
+        }
+
         protected override WincoreDriver GetApplicationSession(Uri driverServerUri)
         {
             var options = DriverSettings.AppiumOptions;

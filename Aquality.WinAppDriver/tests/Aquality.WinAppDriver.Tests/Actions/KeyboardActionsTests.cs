@@ -18,9 +18,9 @@ namespace Aquality.WinAppDriver.Tests.Actions
 
         protected static ITextBox RightArgumentTextBox => new CalculatorForm().RightArgumentTextBox;
 
-        protected static readonly ModifierKey[] modifierKeys = Enum.GetValues(typeof(ModifierKey)) as ModifierKey[];
+        protected static readonly ModifierKey[] modifierKeys = Enum.GetValues<ModifierKey>();
 
-        protected static readonly ActionKey[] actionKeys = Enum.GetValues(typeof(ActionKey)) as ActionKey[];
+        protected static readonly ActionKey[] actionKeys = Enum.GetValues<ActionKey>();
 
         protected static readonly Action<IKeyboardActions>[] actionToMinimizeWindow =
         [

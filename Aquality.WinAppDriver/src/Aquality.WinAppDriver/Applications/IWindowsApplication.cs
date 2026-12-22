@@ -21,6 +21,21 @@ namespace Aquality.WinAppDriver.Applications
         WincoreDriver RootSession { get; }
 
         /// <summary>
+        /// Defines if the root session is already started or not.
+        /// </summary>
+        bool IsRootSessionStarted { get; }
+
+        /// <summary>
+        /// Defines if the application session is already started or not.
+        /// </summary>
+        bool IsApplicationSessionStarted { get; }
+
+        /// <summary>
+        /// Defines if any of sessions (application, root) is already started or not.
+        /// </summary>
+        new bool IsStarted { get; }
+
+        /// <summary>
         /// Provides methods representing basic keyboard actions.
         /// </summary>
         IKeyboardActions KeyboardActions { get; }

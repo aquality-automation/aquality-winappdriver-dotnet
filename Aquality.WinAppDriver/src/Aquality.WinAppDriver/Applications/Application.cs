@@ -75,6 +75,10 @@ namespace Aquality.WinAppDriver.Applications
 
         public virtual bool IsStarted => IsSessionStarted(applicationSession) || IsSessionStarted(rootSession);
 
+        public virtual bool IsRootSessionStarted => IsSessionStarted(rootSession);
+
+        public virtual bool IsApplicationSessionStarted => IsSessionStarted(applicationSession);
+
         private static bool IsSessionStarted(WincoreDriver session) => session?.SessionId != null;
 
         /// <summary>

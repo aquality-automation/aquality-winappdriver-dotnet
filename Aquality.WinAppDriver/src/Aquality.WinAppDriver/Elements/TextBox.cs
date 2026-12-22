@@ -11,8 +11,6 @@ namespace Aquality.WinAppDriver.Elements
     /// </summary>
     public class TextBox : Element, ITextBox
     {
-        private const string SecretMask = "*********";
-
         protected internal TextBox(
             By locator,
             string name,
@@ -23,9 +21,14 @@ namespace Aquality.WinAppDriver.Elements
         {
         }
 
-        public string Value => GetProperty("Value");
+        public string Value => GetValue(secret: false);
 
         protected override string ElementType => LocalizationManager.GetLocalizedMessage("loc.text.field");
+
+        public string GetValue(bool secret = false)
+        {            
+            return GetProperty("Value", secret);
+        }
 
         public void ClearAndType(string value, bool secret = false)
         {

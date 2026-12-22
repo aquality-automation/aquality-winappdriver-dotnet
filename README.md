@@ -23,7 +23,7 @@ We use interfaces where is possible, so you can implement your own version of ta
 > - Install Appium 4 or later before using this package: `npm install -g appium@latest`.
 > - Install the Appium Wincore driver with `appium driver install --source=npm appium-wincore-driver`.
 > 
->More details can be found at https://github.com/AppiumTestDistribution/appium-wincore-driver and https://appium.github.io/appium-wincore-driver/latest/guides/migration-from-appium-windows-driver/.
+>More details can be found at https://github.com/appium/appium-wincore-driver and https://appium.github.io/appium-wincore-driver/latest/guides/migration-from-appium-windows-driver/.
 
 > - IElement.GetAttribute(string) continues to be available, but its implementation now reads the corresponding element property via GetAttribute first, and if it returns null it falls back to read property through Appium's GetProperty API. 
 > This is required to preserve expected values for elements in windows sessions with the updated Appium client. Please review custom element implementations and tests that depend on the distinction between element's attributes and properties.
@@ -39,7 +39,7 @@ We use interfaces where is possible, so you can implement your own version of ta
  - Select `Copy to Output Directory`: `Copy always` option at settings.json file properties.
  - Open settings.json and find `applicationPath` option under the `driverSettings` section. Replace the value with the path to your app.
 
-3. Ensure that Appium and the [Wincore driver](https://github.com/AppiumTestDistribution/appium-wincore-driver) are set up on the machine where the code will execute.
+3. Ensure that Appium and the [Wincore driver](https://github.com/appium/appium-wincore-driver) are set up on the machine where the code will execute.
 
 4. Start the Appium service before code execution. There are several options to do this:
  - Start appium with cmd/PS command "appium", e.g.: `start cmd.exe @cmd /k "appium"` or simply `appium` in your terminal.
