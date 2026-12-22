@@ -100,13 +100,16 @@ namespace Aquality.WinAppDriver.Elements
 
         public override string GetAttribute(string attr)
         {
+            bool isProperty = false;
             LogElementAction("loc.el.getattr", attr);
             var value = DoWithRetry(() =>
             {
                 var element = GetElement();
-				return element.GetAttribute(attr) ?? element.GetProperty(attr);
+                var attributeValue = element.GetAttribute(attr);
+                isProperty = attributeValue == null;
+                return attributeValue ?? element.GetProperty(attr);
             });
-            LogElementAction("loc.el.attr.value", attr, value);
+            LogElementAction(isProperty ? "loc.el.prop.value" : "loc.el.attr.value", attr, value);
 
             return value;
         }

@@ -11,7 +11,7 @@
   "loc.window": "Window",
   "loc.form": "Form",
   "loc.el.getattr": "Getting attribute/property '{0}'",
-  "loc.el.attr.value": "Value of attribute/property '{0}': [{1}]",
+  "loc.el.attr.value": "Value of attribute '{0}': [{1}]",
   "loc.el.getprop": "Getting property '{0}'",
   "loc.el.prop.value": "Value of property '{0}': [{1}]",
   "loc.text.field": "Text Field",
